@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>SpotiVinyl — Turntable</title>
+<meta name="description" content="A physical-inspired Spotify listening deck.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="studio" aria-label="SpotiVinyl turntable">
+  <div class="scene">
+    <div class="deck" id="deck">
+      <img class="chassis" src="chassis.png" alt="" draggable="false">
+      <div class="platter-shadow"></div>
+      <div class="record" id="record" role="slider" tabindex="0" aria-label="Drag or scroll the vinyl to seek through the current song" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="No track selected" aria-disabled="true" title="Drag the vinyl clockwise or counterclockwise, or scroll over it to seek">
+        <div class="record-surface"></div><div class="grooves"></div><div class="record-sheen"></div>
+        <div class="record-label"><div class="label-art"><span class="label-mark">SpotiVinyl</span><span class="label-sub">33<span class="fraction">⅓</span> RPM</span><img id="album-art" alt="" hidden></div><div class="label-ring"></div></div>
+        <div class="spindle"></div>
+      </div>
+      <div class="screen" id="screen" aria-label="Spotify control screen">
+        <button class="screen-face" id="screen-open" type="button" aria-label="Connect Spotify">
+          <span class="screen-top"><span class="signal" id="signal"></span><span id="screen-mode">STANDBY</span></span>
+          <span class="screen-main">
+            <span class="dot-logo" id="screen-title">SpotiVinyl</span>
+            <span class="screen-secondary" id="screen-subtitle">VINYL PLAYER</span>
+            
+          </span>
+          <span class="screen-action" id="screen-action">CONNECT SPOTIFY +</span>
+          <span class="screen-bottom"><span id="screen-time">00:00</span><span id="screen-duration">--:--</span></span>
+          <span class="track-line"><span id="screen-progress"></span></span>
+        </button>
+      </div>
+      <button class="hardware play-stop" id="play-toggle" aria-label="Play or pause" title="Play / pause"><span class="button-icon" id="play-icon">▶</span><span id="play-button-label">PLAY</span></button>
+      <button class="hardware restart" id="restart" aria-label="Restart current song" title="Restart track"><span class="button-icon">↶</span><span>RESTART</span></button>
+      <div class="tonearm" id="tonearm" aria-hidden="true"><img class="tonearm-photo" src="arm-source.webp" alt="" draggable="false"></div>
+      <div class="live-led" id="live-led" aria-hidden="true"></div>
+      <div class="reflection" aria-hidden="true"><div class="record reflected" id="record-reflection"><div class="record-surface"></div><div class="grooves"></div><div class="record-sheen"></div><div class="record-label"><div class="label-art"><span class="label-mark">SpotiVinyl</span><span class="label-sub">33⅓ RPM</span><img id="album-reflection" alt="" hidden></div><div class="label-ring"></div></div><div class="spindle"></div></div></div>
+    </div>
+  </div>
+  <div class="studio-caption"><span id="caption">Touch the display to connect Spotify</span><button class="quiet-button" id="help-button" type="button">Setup</button></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</main>
+
+<dialog class="console" id="console" aria-label="Turntable control">
+  <div class="console-shell">
+    <div class="console-top"><div class="console-brand"><span class="signal"></span><span>SpotiVinyl</span></div><button class="close" id="close-console" aria-label="Close display">×</button></div>
+    <section id="setup-view" class="console-view">
+      <div class="console-heading"><h1>Connect Spotify</h1><p>Enter your Spotify Developer app Client ID.</p></div>
+      <form id="connect-form">
+        <label for="client-id">Spotify Client ID</label>
+        <input id="client-id" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Paste your Client ID" required>
+        <label for="redirect">Redirect URI</label>
+        <div class="copy-field"><input id="redirect" readonly><button type="button" id="copy-redirect">Copy</button></div>
+        <p class="setup-note">Add this exact URI in your Spotify Developer Dashboard under your app’s redirect URIs. Enable Web API and Web Playback SDK if offered. A Premium account is required for browser playback.</p>
+        <button class="primary" type="submit">Connect Spotify</button>
+      </form>
+      <a class="dashboard-link" href="https://developer.spotify.com/dashboard" target="_blank" rel="noreferrer">Open Developer Dashboard</a>
+    </section>
+    <section id="search-view" class="console-view" hidden>
+      <div class="console-heading compact"><h1>Choose a record</h1><p id="device-status">Getting your deck ready…</p></div>
+      <form class="search-box" id="search-form"><input id="search-input" type="search" placeholder="Search albums, artists, songs" autocomplete="off" aria-label="Search songs on Spotify"><button class="search-go" type="submit" aria-label="Search">↵</button></form>
+      <div id="search-status" class="search-status" role="status">Search for a song to place it on the platter.</div>
+      <div id="results" class="results"></div>
+      <div class="console-footer"><button class="secondary" id="current-track" type="button">Return to turntable</button><button class="text-button" id="disconnect" type="button">Disconnect</button></div>
+    </section>
+  </div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

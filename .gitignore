@@ -1,0 +1,9 @@
+# Never commit personal configuration, credentials or editor-generated files.
+.env
+.env.*
+*.pem
+*.key
+__pycache__/
+.DS_Store
+Thumbs.db
+.vscode/
