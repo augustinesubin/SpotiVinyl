@@ -60,7 +60,7 @@ button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus
 .dot-logo.track-name{font-size:1.17cqw;letter-spacing:.055em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;max-height:3.3em;overflow:hidden}
 @media(max-width:650px){.scene{width:98vw}}
 
-/* SpotiVinyl — bespoke frosted-metal control panel. Full-bleed circular artwork. */
+/* SpotiVinyl: bespoke frosted-metal control panel. Full-bleed circular artwork. */
 .record-label{width:40%;height:40%;padding:0;background:#e9e9e6;border:.13cqw solid #d5d5d3;box-shadow:0 0 .25cqw #0008,inset 0 0 .2cqw #fff}
 .label-art{inset:.4%;overflow:hidden;color:#333;gap:.45cqw}
 .label-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}

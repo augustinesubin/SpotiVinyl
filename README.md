@@ -2,7 +2,7 @@
 
 A personal Spotify player that looks and behaves like a physical turntable. Pick a song, watch its artwork spin on the vinyl, drag the record to seek, and watch the tonearm move with playback.
 
-**Current version: v0.3** — plain HTML, CSS and JavaScript. No Node.js runtime, npm install, backend, or build process required.
+**Current version: v0.3.** Plain HTML, CSS and JavaScript. No Node.js runtime, npm install, backend, or build process required.
 
 ## Features
 
@@ -119,12 +119,12 @@ The UI is built from a photographic chassis, layered CSS record and album label,
 
 ## Project files
 
-- `index.html` — turntable markup and control console
-- `style.css` — physical styling, artwork, and controls
-- `app.js` — Spotify authorization, search, playback, scrubbing, and animation
-- `chassis.png` — chassis artwork
-- `arm-source.webp` — reference-derived moving tonearm source
-- `start-windows.bat` / `start-linux.sh` — local startup scripts
+- `index.html`: turntable markup and control console
+- `style.css`: physical styling, artwork, and controls
+- `app.js`: Spotify authorization, search, playback, scrubbing, and animation
+- `chassis.png`: chassis artwork
+- `arm-source.webp`: reference-derived moving tonearm source
+- `start-windows.bat` / `start-linux.sh`: local startup scripts
 
 ## Notes
 
